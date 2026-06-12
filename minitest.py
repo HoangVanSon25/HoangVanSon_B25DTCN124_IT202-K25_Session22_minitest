@@ -11,14 +11,9 @@ def get_shipping_rate(method: str, distance: int) -> float:
     """Trả về chi phí vận chuyển cơ sở dựa trên phương thức và khoảng cách"""
     logger.info(
         f"Đang tính phí giao hàng cho phương thức {method} với khoảng cách {distance} km")
-    try:
 
-
-if distance <= 0:
-    # LOI RUNTIME: Thiếu raise lỗi, chỉ ghi log rồi trả về 0.0 là sai nghiệp vụ
-    logger.error("Khoảng cách vận chuyển không được nhỏ hơn hoặc bằng 0")
-    return 0.0
-    except
+    if distance <= 0:
+        raise ValueError("Distance must be positive")
 
     # Xác định phí cơ sở theo phương thức vận chuyển
     if method == "standard":
